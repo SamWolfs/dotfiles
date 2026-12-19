@@ -29,6 +29,7 @@
       lib = import ./lib args;
       homeModules = {
         home     = ./modules/home.nix;
+        agents   = ./modules/agents;
         desktop  = ./modules/desktop;
         editors  = ./modules/editors;
         dev      = ./modules/dev;
