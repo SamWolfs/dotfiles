@@ -1,9 +1,11 @@
 ;;; $DOOMDIR/config.el -*- lexical-binding: t; -*-
 
 ;; Per-host identity from Home Manager
-(load-file "~/.config/doom/user.el")
+(when (file-exists-p "~/.config/doom/user.el")
+  (load-file "~/.config/doom/user.el"))
 ;; Per-host theme from Home Manager
-(load-file "~/.config/doom/theme.el")
+(when (file-exists-p "~/.config/doom/theme.el")
+  (load-file "~/.config/doom/theme.el"))
 ;; Per-host config from Home Manager
 (when (file-exists-p "~/.config/doom/host.el")
   (load-file "~/.config/doom/host.el"))
@@ -79,7 +81,7 @@
                                         (org-present-small)
                                         (org-remove-inline-images)))
 
-(remove-hook '+doom-dashboard-functions #'doom-dashboard-widget-shortmenu)
+(remove-hook '+dashboard-functions #'+dashboard-widget-shortmenu)
 
 (load-file "~/.config/doom/plugins/mix.el")
 
@@ -105,7 +107,9 @@
 
 (set-popup-rule! "*eww*" :ignore t)
 
-(setq wakatime-api-key (password-store-get "wakatime.com/samwolfs/token"))
-(global-wakatime-mode)
+(when (fboundp 'global-wakatime-mode)
+  (setq wakatime-api-key (password-store-get "wakatime.com/samwolfs/token"))
+  (global-wakatime-mode))
 
-(load-file "~/.config/doom/secret.el")
+(when (file-exists-p "~/.config/doom/secret.el")
+  (load-file "~/.config/doom/secret.el"))

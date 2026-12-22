@@ -79,6 +79,7 @@ in
         please = "sudo $(fc -ln -1)";
         shutdown = "sudo shutdown now";
         restart = "sudo restart now";
+        yt-dl = "yt-dlp --cookies-from-browser chromium:~/snap/chromium/common/chromium -t mp3 --no-playlist";
       };
 
       initContent = builtins.readFile ../../config/zsh/.zshrc;

@@ -54,7 +54,25 @@ in
   config = mkIf cfg.enable (
     mkMerge [
       {
-        home.packages = with pkgs; [ ];
+        home.packages = with pkgs; [
+          emacs31
+          nerd-fonts.symbols-only
+          symbola
+        ];
+
+        services.emacs = {
+          enable = true;
+          package = pkgs.emacs31;
+          client = {
+            enable = true;
+            arguments = [
+              "-c"
+              "-a"
+              "\"\""
+            ];
+          };
+          startWithUserSession = true;
+        };
 
         home.configFile."doom" = {
           source = ../../config/doom;

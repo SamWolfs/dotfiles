@@ -14,6 +14,7 @@ in
 {
   imports = [
     ../modules/home.nix
+    ../modules/agents
     ../modules/desktop
     ../modules/editors
     ../modules/dev
@@ -29,11 +30,11 @@ in
   nixpkgs.config.allowUnfreePredicate = _: true;
 
   home.packages = with pkgs; [
-    calibre
+    # calibre
     maelstrom-clj
 
     # Core
-    azure-cli
+    # azure-cli
     devenv
     # dive
     firefox
@@ -42,15 +43,10 @@ in
     google-cloud-sdk
     imagemagick
     # jujutsu
-    (symlinkJoin {
-      name = "obsidian";
-      paths = [ obsidian ];
-      buildInputs = [ makeWrapper ];
-      postBuild = ''
+    (mkWrapper pkgs.obsidian ''
         wrapProgram $out/bin/obsidian \
           --add-flags "--no-sandbox"
-      '';
-    })
+    '')
     pass
     protobuf
     # tmux
@@ -71,6 +67,7 @@ in
     wakatime-cli
     xclip
     xdg-ninja
+    yt-dlp
 
     # DevOps
     actionlint
@@ -81,21 +78,29 @@ in
     nixfmt
     # (python3.withPackages
     #   (python-pkgs: [ python-pkgs.python-dotenv python-pkgs.pyyaml python-pkgs.google-generativeai python-pkgs.google ]))
-    rustup
 
     # Language Tools
+    (pkgs.symlinkJoin {
+      name = "antigravity-wrapped";
+      paths = [ pkgs.antigravity ]; # Or reference your local package variant
+      buildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        # Wrap the executable to always include --no-sandbox
+        wrapProgram $out/bin/antigravity-ide \
+          --add-flags "--no-sandbox"
+      '';
+    })
     awscli2
     bashly
     bazel_7
     bazel-buildtools
     clang-tools
-    claude-code
     httptoolkit
     markdownlint-cli
     openapi-generator-cli
     prometheus
     redli
-    semgrep
+    # semgrep
 
     # ssl
     srtp
@@ -125,7 +130,13 @@ in
   };
 
   modules.editors = {
-    emacs.enable = true;
+    emacs = {
+      enable = true;
+      user = {
+        fullName = "Sam Wolfs";
+        mailAddress = "be.samwolfs@gmail.com";
+      };
+    };
   };
 
   modules.services = {
@@ -138,7 +149,7 @@ in
   };
 
   modules.host.name = "niflheim";
-  modules.theme.active = "gruvbox";
+  modules.theme.active = "catppuccin";
 
   fonts.fontconfig.enable = true;
 

@@ -198,11 +198,11 @@ bindsym XF86MonBrightnessDown exec xbacklight -dec 20 # decrease screen brightne
 bindsym XF86TouchpadToggle exec /home/sam/.config/i3/toggletouchpad.sh # toggle touchpad
 
 # Screen lock
-bindsym $mod+shift+period exec $HOME/.config/i3/lock -i $HOME/Pictures/nge-magi_blurred.jpg
+bindsym $mod+shift+period exec $HOME/.config/i3/lock -i $HOME/Pictures/m1.png
 bindsym $mod+shift+Escape exec systemctl suspend
 
 # Background Image
-exec_always feh --bg-scale $HOME/Pictures/nge-magi.jpg
+exec_always feh --bg-scale $HOME/Pictures/m1.png
 
 # Menu launcher
 bindsym $mod+d exec $HOME/.config/rofi/bin/appmenu.sh
