@@ -9,6 +9,12 @@
     peon-ping.url = "github:PeonPing/peon-ping";
     peon-ping.inputs.nixpkgs.follows = "nixpkgs";
     herdr.url = "github:herdrdev/herdr/v0.8.0";
+
+    # Agent skills (see modules.agents.skills.plugins)
+    mattpocock-skills = {
+      url = "github:mattpocock/skills";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, flake-utils, home-manager, peon-ping, herdr, ... }@inputs:
@@ -67,6 +73,7 @@
       homeConfigurations = lib.mapHosts ./hosts {
         inherit pkgs lib;
         extraModules = [ peon-ping.homeManagerModules.default ];
+        extraSpecialArgs = { inherit (inputs) mattpocock-skills; };
       };
     };
 }

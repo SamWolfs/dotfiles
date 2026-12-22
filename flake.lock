@@ -76,6 +76,22 @@
         "type": "github"
       }
     },
+    "mattpocock-skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797670499,
+        "narHash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1779357205,
@@ -133,6 +149,7 @@
         "flake-utils": "flake-utils",
         "herdr": "herdr",
         "home-manager": "home-manager",
+        "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": "nixpkgs_2",
         "peon-ping": "peon-ping"
       }

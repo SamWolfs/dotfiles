@@ -60,7 +60,7 @@ in rec {
   # dir :: attrs
   #
   # mapHosts takes a directory and an attribute set (containing pkgs, lib and
-  # optionally extraModules) and maps all .nix files in that directory to a
+  # optionally extraModules and extraSpecialArgs) and maps all .nix files in that directory to a
   # home-manager configuration.
   mapHosts = dir: attrs:
     mapModules dir (path:
@@ -69,6 +69,6 @@ in rec {
         modules = [ path ] ++ (attrs.extraModules or [ ]);
         extraSpecialArgs = {
           extendedLib = attrs.lib;
-        };
+        } // (attrs.extraSpecialArgs or { });
       });
 }

@@ -1,6 +1,7 @@
 {
   config,
   extendedLib,
+  mattpocock-skills,
   pkgs,
   nixpkgs,
   ...
@@ -141,6 +142,13 @@ in
 
   modules.services = {
     dunst.enable = true;
+  };
+
+  # Agent skills shared by Claude Code, Devin CLI and agy.
+  modules.agents.skills = {
+    enable = true;
+    prefix = "sw-";
+    plugins = [ mattpocock-skills ];
   };
 
   modules.shell = {
